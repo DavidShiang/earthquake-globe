@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T15:52:56+00:00",
+  "updatedAt": "2027-01-01T15:56:33+00:00",
   "date": "2027-01-01",
   "repo": "DavidShiang/earthquake-globe",
   "daysTracked": 14,
@@ -8,11 +8,11 @@
   "watchers": 0,
   "openIssues": 0,
   "traffic": {
-    "available": true,
+    "available": false,
     "viewsTotal": 0,
     "uniqueViewsTotal": 0,
     "clonesTotal": 0,
     "uniqueClonesTotal": 0,
-    "note": ""
+    "note": "traffic API HTTP 403 (needs push/admin access; set TRAFFIC_TOKEN)"
   }
 }
