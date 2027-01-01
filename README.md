@@ -4,6 +4,22 @@
 
 ![tech](https://img.shields.io/badge/Python-3.x-3776ab) ![tech](https://img.shields.io/badge/Three.js-r170-000000)
 
+[![Stars](https://img.shields.io/github/stars/DavidShiang/earthquake-globe?style=flat&logo=github&label=Stars&color=f5c542)](https://github.com/DavidShiang/earthquake-globe/stargazers)
+[![Forks](https://img.shields.io/github/forks/DavidShiang/earthquake-globe?style=flat&logo=github&label=Forks&color=58a6ff)](https://github.com/DavidShiang/earthquake-globe/forks)
+[![Watchers](https://img.shields.io/github/watchers/DavidShiang/earthquake-globe?style=flat&logo=github&label=Watchers&color=3fb950)](https://github.com/DavidShiang/earthquake-globe/watchers)
+[![Visitors](https://visitor-badge.laobi.icu/badge?page_id=DavidShiang.earthquake-globe&left_color=555555&right_color=0a84ff&left_text=Visitors)](https://github.com/DavidShiang/earthquake-globe)
+
+## 仓库统计
+
+[![仓库统计趋势](stats/trends.svg)](stats/history.csv)
+
+- **实时徽章**：顶部 Stars / Forks / Watchers 来自 shields.io 的 GitHub API，Visitors 为第三方访问计数器（每次加载 README 时 +1，受图片缓存影响为近似值）
+- **逐日历史**：由 [`.github/workflows/stats.yml`](.github/workflows/stats.yml) 每天 23:41 UTC 自动运行 [`scripts/update_stats.py`](scripts/update_stats.py) 采集并提交
+  - Stars / Forks / Watchers / Open Issues：来自 GitHub 仓库 API
+  - 每日访问量（Views）与克隆数（Clones）：来自 GitHub Traffic API（仅返回最近 14 天，脚本每次运行时按日期合并进历史，长期累积）
+- **数据文件**：[`stats/history.csv`](stats/history.csv)（逐日历史）、[`stats/latest.json`](stats/latest.json)（最新快照）、[`stats/trends.svg`](stats/trends.svg)（上方趋势图）
+- **关于 Traffic API**：它要求仓库写权限，Actions 默认的 `GITHUB_TOKEN` 无权读取；如需在自动任务中采集 Views/Clones，请在仓库 **Settings → Secrets and variables → Actions** 添加名为 `TRAFFIC_TOKEN` 的 Secret（经典 PAT 勾选 `repo`，或 Fine-grained PAT 对本仓库授予 `Administration: read`）。未配置时趋势图的 Views 一栏显示“—”，其余统计不受影响；也可在本机执行 `python scripts/update_stats.py` 手动更新（自动读取 `TRAFFIC_TOKEN` / `GITHUB_TOKEN` / `GH_TOKEN` 环境变量，未设置时回退到 git 凭据管理器中已登录的 GitHub 凭据）
+
 ## 数据
 
 - **来源**：[USGS FDSN Event Web Service](https://earthquake.usgs.gov/fdsnws/event/1/)（ComCat 目录，公开数据、无需密钥）
@@ -92,10 +108,16 @@ python server.py
 ```
 .
 ├─ .github/workflows/
-│  └─ pages.yml            # GitHub Pages 自动部署（含可选的数据刷新）
+│  ├─ pages.yml            # GitHub Pages 自动部署（含可选的数据刷新）
+│  └─ stats.yml            # 每日采集 Star/Fork/Watcher/访问量并更新 stats/ 与趋势图
 ├─ scripts/
 │  ├─ fetch_usgs.py        # 分片抓取 USGS + 缓存 + 去重清洗 → data/earthquakes.csv
-│  └─ build_dataset.py     # 清洗结果 → web/data/earthquakes.json.gz（原子写入）
+│  ├─ build_dataset.py     # 清洗结果 → web/data/earthquakes.json.gz（原子写入）
+│  └─ update_stats.py      # 采集 GitHub 仓库统计 → stats/history.csv、latest.json、trends.svg
+├─ stats/                  # 仓库统计历史（入库，由 stats.yml 每日提交）
+│  ├─ history.csv          # 逐日：stars, forks, watchers, open_issues, views, unique_views, clones, unique_clones
+│  ├─ latest.json          # 最新快照（徽章 / 外部工具可读取）
+│  └─ trends.svg           # README 内嵌的统计趋势卡片
 ├─ data/
 │  ├─ raw/                 # 原始分片 CSV 缓存（可删除重建，不入库）
 │  ├─ raw/fetch_meta.json
@@ -138,3 +160,4 @@ python server.py
 - **地图贴图/地球不显示但界面正常**：确认通过 HTTP 访问（`python server.py` 或 `python -m http.server 8000 --directory web`），不要用 `file://` 直接打开（ES Module / fetch 会被浏览器拦截）
 - **重新抓取**：删除 `data/raw/` 或加 `--force`；只更新最新分片可删掉最后一个 `usgs_M5.5_2025_2027.csv`
 - **端口占用**：`python server.py --port 9100`
+- **仓库统计没有更新 / Views 为 0**：到 **Actions → Update repo stats** 手动运行一次；Views/Clones 需要仓库 Secret `TRAFFIC_TOKEN`（见上文「仓库统计」），未配置时仍会正常记录 Stars/Forks/Watchers。本机可执行 `python scripts/update_stats.py` 手动刷新（自动使用 git 凭据管理器里已登录的 GitHub token）
