@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全球历史地震 · 3D 地球</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="globe" aria-label="三维地球"></div>
+
+  <div id="loading">
+    <div class="spinner"></div>
+    <div class="loading-text">正在加载全球地震目录…</div>
+  </div>
+
+  <div id="error" hidden></div>
+
+  <div id="left-col">
+    <header id="title-card" class="panel">
+      <h1>全球历史地震 <span>3D 地球</span></h1>
+      <p id="subtitle">USGS ComCat · M ≥ 5.5 · 1900 至今</p>
+    </header>
+
+    <section id="controls" class="panel">
+      <div class="panel-title">筛选与控制</div>
+
+      <div class="field">
+        <div class="field-head"><label for="min-mag">最低震级</label><output id="min-mag-out">M 5.5</output></div>
+        <input id="min-mag" type="range" min="5.5" max="8.5" step="0.1" value="5.5">
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label>深度范围</label><output id="depth-out">0 – 700 km</output></div>
+        <div class="dual">
+          <input id="depth-min" type="range" min="0" max="700" step="10" value="0" aria-label="最小深度 (km)">
+          <input id="depth-max" type="range" min="0" max="700" step="10" value="700" aria-label="最大深度 (km)">
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="exag">深度柱夸张</label><output id="exag-out">×3</output></div>
+        <input id="exag" type="range" min="1" max="6" step="0.5" value="3">
+      </div>
+
+      <div class="field nn-field">
+        <div class="field-head"><label>非天然事件（USGS 标记）</label><output id="nn-out">隐藏</output></div>
+        <div class="nn-toggles">
+          <label title="USGS type: nuclear explosion"><input id="show-nuclear" type="checkbox"> <i class="nn-dot nn-nuclear"></i>核试验 <span class="nn-count" id="cnt-nuclear">–</span></label>
+          <label title="USGS type: explosion"><input id="show-explosion" type="checkbox"> <i class="nn-dot nn-explosion"></i>其他爆炸 <span class="nn-count" id="cnt-explosion">–</span></label>
+          <label title="USGS type: volcanic eruption"><input id="show-volcanic" type="checkbox"> <i class="nn-dot nn-volcanic"></i>火山喷发 <span class="nn-count" id="cnt-volcanic">–</span></label>
+        </div>
+      </div>
+
+      <div class="toggles">
+        <label><input id="show-bars" type="checkbox" checked> 深度柱</label>
+        <label><input id="show-dots" type="checkbox" checked> 地表散点</label>
+        <label title="基于地形起伏图生成的粗分辨率等高线"><input id="show-contours" type="checkbox" checked> 等高线</label>
+        <label><input id="auto-rotate" type="checkbox" checked> 自动旋转</label>
+      </div>
+
+      <div class="buttons">
+        <button id="reset-filters" type="button">重置筛选</button>
+        <button id="reset-view" type="button">重置视角</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="stats" class="panel">
+    <div class="panel-title">统计</div>
+    <div class="stat-row"><span class="stat-label">当前显示</span><span class="stat-val"><b id="stat-shown">–</b> / <span id="stat-total">–</span> 次</span></div>
+    <div class="stat-row"><span class="stat-label">最大震级</span><span class="stat-val">M <b id="stat-maxmag">–</b></span></div>
+    <div class="stat-row"><span class="stat-label">最深地震</span><span class="stat-val"><b id="stat-deepest">–</b> km</span></div>
+    <div class="hint">拖拽旋转 · 滚轮缩放 · 悬停查看详情</div>
+  </section>
+
+  <section id="legend" class="panel">
+    <div class="panel-title">图例</div>
+    <div class="legend-row"><span class="legend-key">深度</span>
+      <div class="gradient"></div>
+    </div>
+    <div class="legend-ticks"><span>0</span><span>70</span><span>150</span><span>300</span><span>500</span><span>700 km</span></div>
+    <div class="legend-note"><i class="swatch nodepth"></i>灰色 = 深度未知（<span id="legend-nodepth">–</span> 次早期事件）</div>
+    <div class="legend-row mag-row"><span class="legend-key">震级</span>
+      <div class="mag-scale">
+        <span class="mag-item"><i class="mag-dot m1"></i>5.5</span>
+        <span class="mag-item"><i class="mag-dot m2"></i>7.0</span>
+        <span class="mag-item"><i class="mag-dot m3"></i>9.0</span>
+      </div>
+    </div>
+    <div class="legend-note">柱长 = 深度 × 夸张系数（向地心方向延伸，仅天然地震）</div>
+    <div class="legend-note"><i class="swatch contour-swatch"></i>等高线 = 陆地地形相对起伏（6 级，粗分辨率）</div>
+    <div class="legend-sep"></div>
+    <div class="legend-row nn-legend"><span class="legend-key">非天然</span>
+      <div class="nn-legend-items">
+        <span class="nn-item"><i class="nn-dot nn-nuclear"></i>核试验</span>
+        <span class="nn-item"><i class="nn-dot nn-explosion"></i>其他爆炸</span>
+        <span class="nn-item"><i class="nn-dot nn-volcanic"></i>火山喷发</span>
+      </div>
+    </div>
+    <div class="legend-note">默认隐藏，可在左侧开关中逐类显示</div>
+  </section>
+
+  <section id="timeline" class="panel">
+    <button id="play-btn" type="button" title="播放时间轴" aria-label="播放时间轴">▶</button>
+    <div class="tl-body">
+      <div class="tl-head"><span>时间轴 · 累积显示至</span><span id="time-label">–</span></div>
+      <input id="time-slider" type="range" min="0" max="1000" step="1" value="1000" aria-label="时间轴">
+    </div>
+  </section>
+
+  <div id="tooltip" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

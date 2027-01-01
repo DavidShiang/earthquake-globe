@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Raw USGS cache + intermediate CSV (rebuilt by scripts/fetch_usgs.py)
+data/raw/
+data/earthquakes.csv
+
+# Note: web/data/earthquakes.json.gz is intentionally tracked — it is the prebuilt
+# static payload served by GitHub Pages and the fallback snapshot for CI deploys.

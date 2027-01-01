@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    # Weekly data refresh (Mondays 03:23 UTC) so newly recorded M >= 5.5 events appear
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment, skipping queued runs in between
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # Try to pull the latest USGS catalog and rebuild web/data/earthquakes.json.gz.
+      # If USGS is unreachable / rate-limited the job continues with the snapshot
+      # committed in the repository, so the site still deploys.
+      - name: Refresh earthquake data (optional; falls back to committed snapshot)
+        continue-on-error: true
+        run: |
+          python -m pip install --quiet -r requirements.txt
+          python scripts/fetch_usgs.py
+          python scripts/build_dataset.py
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
