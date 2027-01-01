@@ -18,7 +18,7 @@
   - Stars / Forks / Watchers / Open Issues：来自 GitHub 仓库 API
   - 每日访问量（Views）与克隆数（Clones）：来自 GitHub Traffic API（仅返回最近 14 天，脚本每次运行时按日期合并进历史，长期累积）
 - **数据文件**：[`stats/history.csv`](stats/history.csv)（逐日历史）、[`stats/latest.json`](stats/latest.json)（最新快照）、[`stats/trends.svg`](stats/trends.svg)（上方趋势图）
-- **关于 Traffic API**：它要求仓库写权限，Actions 默认的 `GITHUB_TOKEN` 无权读取；如需在自动任务中采集 Views/Clones，请在仓库 **Settings → Secrets and variables → Actions** 添加名为 `TRAFFIC_TOKEN` 的 Secret（经典 PAT 勾选 `repo`，或 Fine-grained PAT 对本仓库授予 `Administration: read`）。未配置时趋势图的 Views 一栏显示“—”，其余统计不受影响；也可在本机执行 `python scripts/update_stats.py` 手动更新（自动读取 `TRAFFIC_TOKEN` / `GITHUB_TOKEN` / `GH_TOKEN` 环境变量，未设置时回退到 git 凭据管理器中已登录的 GitHub 凭据）
+- **关于 Traffic API**：它要求仓库写权限，Actions 默认的 `GITHUB_TOKEN` 无权读取；如需在自动任务中采集 Views/Clones，请在仓库 **Settings → Secrets and variables → Actions** 添加名为 `TRAFFIC_TOKEN` 的 Secret（经典 PAT 勾选 `repo`，或 Fine-grained PAT 对本仓库授予 `Administration: read`）。未配置时自动任务只会记录 Stars/Forks/Watchers 等仓库数据，不会新增 Views/Clones（已采集的历史仍会保留并展示）；也可在本机执行 `python scripts/update_stats.py` 手动更新（自动读取 `TRAFFIC_TOKEN` / `GITHUB_TOKEN` / `GH_TOKEN` 环境变量，未设置时回退到 git 凭据管理器中已登录的 GitHub 凭据，并补齐最近 14 天的 Views/Clones）
 
 ## 数据
 
