@@ -2,7 +2,7 @@
   <style>text { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif; }</style>
   <rect x="1" y="1" width="878" height="260" rx="14" fill="#0d1117" stroke="#30363d"/>
   <text x="24" y="30" font-size="15" font-weight="600" fill="#e6edf3">earthquake-globe · 统计趋势</text>
-  <text x="856" y="30" font-size="11" fill="#8b949e" text-anchor="end">更新于 2027-01-01 · 已记录 14 天</text>
+  <text x="856" y="30" font-size="11" fill="#8b949e" text-anchor="end">更新于 2027-01-02 · 已记录 15 天</text>
   <rect x="24.0" y="46" width="200.5" height="58" rx="9" fill="#161b22" stroke="#21262d"/>
   <rect x="24.0" y="56" width="3" height="38" rx="1.5" fill="#f5c542"/>
   <text x="40.0" y="66" font-size="11" fill="#8b949e">Stars</text>
@@ -27,11 +27,17 @@
   <text x="52.0" y="182.0" font-size="9" fill="#6e7681" text-anchor="end">0.5</text>
   <line x1="60.0" y1="138.0" x2="560.0" y2="138.0" stroke="#21262d"/>
   <text x="52.0" y="141.0" font-size="9" fill="#6e7681" text-anchor="end">1</text>
+  <path d="M524.3,220.0 L560.0,220.0" fill="none" stroke="#f5c542" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="524.3" cy="220.0" r="3.2" fill="#f5c542" stroke="#0d1117" stroke-width="1.2"/>
   <circle cx="560.0" cy="220.0" r="3.2" fill="#f5c542" stroke="#0d1117" stroke-width="1.2"/>
+  <path d="M524.3,220.0 L560.0,220.0" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="524.3" cy="220.0" r="3.2" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
   <circle cx="560.0" cy="220.0" r="3.2" fill="#58a6ff" stroke="#0d1117" stroke-width="1.2"/>
+  <path d="M524.3,220.0 L560.0,220.0" fill="none" stroke="#3fb950" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="524.3" cy="220.0" r="3.2" fill="#3fb950" stroke="#0d1117" stroke-width="1.2"/>
   <circle cx="560.0" cy="220.0" r="3.2" fill="#3fb950" stroke="#0d1117" stroke-width="1.2"/>
   <text x="60.0" y="236.0" font-size="9.5" fill="#6e7681">2026-12-19</text>
-  <text x="560.0" y="236.0" font-size="9.5" fill="#6e7681" text-anchor="end">2027-01-01</text>
+  <text x="560.0" y="236.0" font-size="9.5" fill="#6e7681" text-anchor="end">2027-01-02</text>
   <line x1="588" y1="114" x2="588" y2="240" stroke="#21262d"/>
   <text x="604" y="122" font-size="11" fill="#8b949e">每日访问 (Views)</text>
   <line x1="644.0" y1="220.0" x2="856.0" y2="220.0" stroke="#21262d"/>
@@ -40,20 +46,20 @@
   <text x="637.0" y="182.0" font-size="9" fill="#6e7681" text-anchor="end">0.5</text>
   <line x1="644.0" y1="138.0" x2="856.0" y2="138.0" stroke="#21262d"/>
   <text x="637.0" y="141.0" font-size="9" fill="#6e7681" text-anchor="end">1</text>
-  <rect x="639.5" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="655.8" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="672.1" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="688.4" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="704.7" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="721.0" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="737.3" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="753.6" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="769.9" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="786.2" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="802.5" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="818.8" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="835.1" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
-  <rect x="851.5" y="219.2" width="9.1" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="639.8" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="654.9" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="670.0" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="685.2" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="700.3" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="715.5" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="730.6" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="745.8" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="760.9" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="776.0" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="791.2" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="806.3" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="821.5" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
+  <rect x="836.6" y="219.2" width="8.5" height="0.8" rx="1.5" fill="#388bfd" opacity="0.88"/>
   <text x="644.0" y="236.0" font-size="9.5" fill="#6e7681">2026-12-19</text>
   <text x="856.0" y="236.0" font-size="9.5" fill="#6e7681" text-anchor="end">2027-01-01</text>
 </svg>
