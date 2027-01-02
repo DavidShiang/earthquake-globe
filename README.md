@@ -1,6 +1,6 @@
 # 全球历史地震 · 3D 地球
 
-在三维地球上展示 1900 年至今全球 **M ≥ 5.5** 的历史地震：**位置**（经纬度）、**深度**（颜色 + 向地心延伸的柱长）、**震级**（点/柱的尺寸）；地球表面叠加一层粗粒度的陆地地形等高线（可关闭）。本地 Web 应用，浏览器打开即用，无需 Node.js 或构建步骤。
+在三维地球上展示 1900 年至今全球 **M ≥ 5.5** 的历史地震：**位置**（经纬度）、**深度**（颜色 + 向地心延伸的柱长）、**震级**（点/柱的尺寸）；地球表面叠加一层粗粒度的陆地地形等高线（可关闭）。地球底图使用无地名标注的自然地理晕渲图（蓝色海盆地形 + 陆地高程设色），球体保留半透明材质。本地 Web 应用，浏览器打开即用，无需 Node.js 或构建步骤。
 
 ![tech](https://img.shields.io/badge/Python-3.x-3776ab) ![tech](https://img.shields.io/badge/Three.js-r170-000000)
 
@@ -113,6 +113,7 @@ python server.py
 ├─ scripts/
 │  ├─ fetch_usgs.py        # 分片抓取 USGS + 缓存 + 去重清洗 → data/earthquakes.csv
 │  ├─ build_dataset.py     # 清洗结果 → web/data/earthquakes.json.gz（原子写入）
+│  ├─ build_basemap.py     # 一次性工具：拼接 Esri World Physical Map 瓦片并重投影 → 地球底图 JPG
 │  └─ update_stats.py      # 采集 GitHub 仓库统计 → stats/history.csv、latest.json、trends.svg
 ├─ stats/                  # 仓库统计历史（入库，由 stats.yml 每日提交）
 │  ├─ history.csv          # 逐日：stars, forks, watchers, open_issues, views, unique_views, clones, unique_clones
@@ -128,7 +129,7 @@ python server.py
 │  ├─ css/style.css
 │  ├─ js/app.js            # Three.js 场景、数据层、等高线、筛选/时间轴/拾取
 │  ├─ data/earthquakes.json.gz   # 预构建数据快照（入库，约 0.97 MB）
-│  └─ vendor/              # three.module.js (r170)、OrbitControls、地球/星空贴图
+│  └─ vendor/              # three.module.js (r170)、OrbitControls、地球底图（无地名）/地形凹凸图/星空贴图
 ├─ server.py               # 本地静态服务（零依赖替代品：python -m http.server --directory web）
 ├─ requirements.txt
 └─ README.md
@@ -143,7 +144,11 @@ python server.py
   - 等高线在启动时由同一张地形图在浏览器内用 Canvas 降采样 + Marching Squares 生成（约 1.2 万条线段），作为独立 `LineSegments` 加入场景，开关只切换 `visible`
 - **数据格式**：`{"meta": {...}, "rows": [[timeMs, lat, lon, depthKm|null, mag, place, typeCode], ...]}`，`typeCode`：`0` 天然地震、`1` 核试验、`2` 其他爆炸、`3` 火山喷发
 - **数据加载（纯静态可用）**：前端直接请求预压缩的 `data/earthquakes.json.gz`（约 0.97 MB，未压缩约 2.85 MB），在浏览器内用 `DecompressionStream('gzip')` 解压；若托管方已通过 `Content-Encoding` 解压则按纯 JSON 直接解析。因此 GitHub Pages、`python -m http.server`、`server.py` 都能直接运行，无需服务端做 `.gz → .json` 映射
-- **贴图**：NASA Blue Marble（日间地表）、NASA 地形凹凸图、星空背景（均随 three-globe 示例分发）
+- **贴图**：
+  - 地球底图 `vendor/textures/earth-physical.jpg`（4096 × 2048 等距圆柱投影）：由 [`scripts/build_basemap.py`](scripts/build_basemap.py) 拼接 **Esri World Physical Map** 的 z4 瓦片（256 张）并重投影、轻度调色得到；只含海盆地形与陆地高程设色，**不绘制任何地名、国界或城市标注**；球体仍使用半透明 `MeshPhongMaterial`（不透明度 0.82），便于看到内部深度柱
+  - 地形起伏图 `vendor/textures/earth-topology.png`：用于凹凸贴图与等高线生成
+  - 星空背景 `vendor/textures/night-sky.png`
+  - 底图来源：Esri World Physical Map（Natural Earth physical map / US National Park Service）
 
 ## 自定义数据范围
 
